@@ -1,5 +1,3 @@
-# AWS From Scratch
-
 ## Register and IAM
 
 1. Register a free tier account
