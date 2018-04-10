@@ -32,8 +32,8 @@
 1. Get Started
 1. Naming the sample application, choose `PHP` as our platform and start with `Sample Application`
 1. **Click Configuration More Options**
-1. Try choose `Custom Configuration` and click modify on each item
-1. Read every field in each item, try to understand the meaning, and how to control in [free tier](aws.amazon.com/free)
+1. Try choose `Custom Configuration` and click modify on each panel
+1. Read every field in each panel, try to understand the meaning, and how to control in [free tier](aws.amazon.com/free)
 1. Choose back to `Low Cost` and click `Create app`
 1. Waiting for creating to finish, and access sample web page by `subdomain.region.elasticbeanstalk.com.`
 1. Follow [AWS Quick Start](https://docs.aws.amazon.com/quickstarts/latest/webapp/welcome.html) to try and understand more.
