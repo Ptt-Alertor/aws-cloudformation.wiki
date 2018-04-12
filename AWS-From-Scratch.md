@@ -38,18 +38,39 @@
 
 ## Setting Services for Real App
 
-### Modify Instance
+### Upgrade Instance
 
+* In beanstalk Configuration Page, Choose Instances to modify
 * Upgrade EC2 instance to t2.micro
-  > 750 hours per month of Linux, RHEL, or SLES t2.micro instance usage
+  * free tier
+    > 750 hours per month of Linux, RHEL, or SLES t2.micro instance usage
 * Set [EBS (Amazon Elastic Block Storage)](https://aws.amazon.com/ebs/) for your instance
-  > 30 GB of Amazon Elastic Block Storage in any combination of General Purpose (SSD) or Magnetic, plus 2 million I/Os (with EBS Magnetic) and 1 GB of snapshot storage*
+  * free tier
+    > 30 GB of Amazon Elastic Block Storage in any combination of General Purpose (SSD) or Magnetic, plus 2 million I/Os (with EBS Magnetic) and 1 GB of snapshot storage*
 * Try to connect ec2 instance by SSH
   * Set EC2 key pair
     * [Amazon EC2 Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
-  * Open port 22
+  * Set EC2 Key Pair in Beanstalk Configuration `security` section
+  * Check port 22 open for public in EC2 security group and Network ACL
 * (optional) Try best practices
   * [Best Practices for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html)
+
+### Auto Scaling
+
+To add a Load Balancer, we have to enable load balancing
+
+* In beanstalk Configuration Page, Choose Capacity to modify
+* Change Type to `Load Balanced`, Follow step in docs: [Environment Types](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-types.html#using-features.managing.changetype)
+* Setting for free tier
+  * Instances max:1, min:1
+  * Scaling Trigger aims to keep at least 1 healthy host
+
+### Add Load Balancer
+
+* In beanstalk Configuration Page, Choose Load balancer to modify
+* Create a Classic Load Balancer for free tier
+  * [Configuring a Classic Load Balancer](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-clb.html)
+  * Test Access Web Page by ELB endpoint
 
 ### CodeCommit (Git Server)
 
