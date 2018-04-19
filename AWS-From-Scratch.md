@@ -1,3 +1,5 @@
+https://aws.amazon.com/free/
+
 ## Register
 
 1. Register a free tier account
@@ -72,12 +74,21 @@ To add a Load Balancer, we have to enable load balancing
   * [Configuring a Classic Load Balancer](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-clb.html)
   * Test Access Web Page by ELB endpoint
 
+## CI/CD
+
+https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-without-cli.html
+https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-connect.html?icmpid=docs_acc_console
+https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-simple-codecommit.html
+https://www.quora.com/How-do-I-make-AWS-CodeDeploy-to-use-AWS-CodeCommit-as-a-Git-repo
+
 ### CodeCommit (Git Server)
 
+https://aws.amazon.com/tw/codecommit/pricing/
+
+* Create a repository on CodeCommit
+* [Set SSH on IAM]()
 * Write a simple web static page as home page
 * Add project with git version control
-* Use CodeCommit as Git Server and Deploy App by Beanstalk
-  * [Using the EB CLI with AWS CodeCommit](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli-codecommit.html#eb-cli-codecommit-prereqs)
 
 ### RDS (SQL Database)
 
