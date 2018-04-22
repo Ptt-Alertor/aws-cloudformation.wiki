@@ -1,2 +1,2 @@
-* AWS From Scratch
+AWS From Scratch
   * [Overview]()
