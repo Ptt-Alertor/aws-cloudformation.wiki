@@ -77,8 +77,11 @@ To add a Load Balancer, we have to enable load balancing
 ## CI/CD
 
 https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-without-cli.html
+
 https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-connect.html?icmpid=docs_acc_console
+
 https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-simple-codecommit.html
+
 https://www.quora.com/How-do-I-make-AWS-CodeDeploy-to-use-AWS-CodeCommit-as-a-Git-repo
 
 ### CodeCommit (Git Server)
