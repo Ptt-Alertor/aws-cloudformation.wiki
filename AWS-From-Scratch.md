@@ -29,6 +29,7 @@
 1. Register SSL on AWS ACM
 1. Set ELB support HTTPS
 1. Create Cloudfront for cache
+1. Write Infrastructure as a code by cloudformation 
 
 
 ## Free tier limit
