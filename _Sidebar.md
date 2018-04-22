@@ -1,2 +1,0 @@
-AWS From Scratch
-  * [Overview]()
