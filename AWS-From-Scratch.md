@@ -24,13 +24,12 @@
 
 ### Advanced
 
-1. Change to App to Docker Containers
 1. Register Domain Name 
 1. Register SSL on AWS ACM
 1. Set ELB support HTTPS
-1. Create Cloudfront for cache
+1. Create Cloudfront for CDN
+1. Containerize App by Docker
 1. Write Infrastructure as a code by cloudformation 
-
 
 ## Free tier limit
 
