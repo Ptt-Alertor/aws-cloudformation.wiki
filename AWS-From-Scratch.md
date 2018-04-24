@@ -92,10 +92,12 @@ https://aws.amazon.com/free/
     * Name: your-project-name
 1. Configure Security Group
     * SSH for anywhere
+1. Assign Key Pairs
+    * Choose we created in the previous step
 
 #### Connect by SSH
 
-* IN Instances Page
+* Go to Instances Page
 * Click Connect to show How to
 
 ### Additional
