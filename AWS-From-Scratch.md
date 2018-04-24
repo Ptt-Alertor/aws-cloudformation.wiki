@@ -1,13 +1,21 @@
+Learn DevOps on AWS Free tier
+
+https://aws.amazon.com/free/
+
 ## Overview
 
 1. Register
 1. Create IAM Group and User
-1. Set up Web Server by Beanstalk
+1. Set up a Web Server
     * EC2 (Elastic Compute Cloud)
     * EBS (Elastic Block Store)
-    * VPC (Virtual Private Cloud)
     * ELB (Elastic Load Balancer)
     * Auto Scaling
+    * VPC (Virtual Private Cloud)
+      * VPC
+      * Subnet
+      * Network ACL
+      * Security Group
 1. Create SNS for notification
     * SNS Topic
     * SNS Subscription
@@ -21,19 +29,18 @@
     * Cloudwatch
     * Alarm with SNS
     * Elasticsearch
-
-### Advanced
-
-1. Register Domain Name 
-1. Register SSL on AWS ACM
-1. Set ELB support HTTPS
-1. Create Cloudfront for CDN
-1. Containerize App by Docker
-1. Write Infrastructure as a code by cloudformation 
-
-## Free tier limit
-
-https://aws.amazon.com/free/
+1. Containerize
+    * ECS (Elastic Container Service)
+1. Infrastructure as a Code
+    * CloudFormation
+1. SSL
+    * Route53 (Domain Name Service)
+    * ACM (AWS Certificate Manager)
+    * ELB
+1. CDN
+    * Cloudfront
+1. Optional
+    * Beanstalk
 
 ## Register
 
@@ -55,16 +62,52 @@ https://aws.amazon.com/free/
 1. Login from `IAM users sign-in link` by this IAM User
 1. Manipulate Services by this user, not the root account
 
-### Optional
+### Additional
 
 * [Understand Policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)
 * [Policy Example](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_examples.html)
 * [IAM Best Practice](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 
-## Learning Basics from AWS Beanstalk
+## Set up a Web Server
 
-1. Get into [AWS Beanstalk](https://aws.amazon.com/tw/elasticbeanstalk/)
-1. Get Started
+### Set up EC2
+
+#### Create Key Pairs
+
+* Create Key Pairs
+  * [Amazon EC2 Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
+* Save pem file in local ~/.ssh/
+
+#### Launch EC2
+
+1. Choose EC2 Service
+1. Launch Instance, choose Amazon Linux AMI (HVM), SSD Volume Type
+1. Choose t2.micro
+1. Create VPC, Subnet
+1. Create IAM Role
+1. Add Volumn
+    * 30 GB of EBS General Purpose (SSD) for free tier
+1. Add Tag
+    * Key: Project
+    * Name: your-project-name
+1. Configure Security Group
+    * SSH for anywhere
+
+#### Connect by SSH
+
+* IN Instances Page
+* Click Connect to show How to
+
+### Additional
+
+* [Linux AMI Virtualization Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/virtualization_types.html)
+* [Best Practices for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html)
+
+### Create EBS
+
+### Create ELB
+
+### Create Auto Scaling
 1. Naming the sample application, choose `PHP` as our platform and start with `Sample Application`
 1. **Click Configuration More Options**
 1. Try choose `Custom Configuration` and click modify on each panel
@@ -142,3 +185,50 @@ https://aws.amazon.com/tw/codecommit/pricing/
 * Set everything 
 * Try to connect database from ec2
 * Write a simple app that could get query result from database and show on web page
+
+## Set up by Beanstalk
+
+Beanstalk is easy to deploy a simple app, but hard to integrate with other services and customize settings.
+
+1. Get into [AWS Beanstalk](https://aws.amazon.com/tw/elasticbeanstalk/)
+1. Get Started
+1. Naming the sample application, choose `PHP` as our platform and start with `Sample Application`
+1. **Click Configuration More Options**
+1. Try choose `Custom Configuration` and click modify on each panel
+1. Read every field in each panel, try to understand the meaning, and how to control in [free tier](aws.amazon.com/free)
+1. Choose back to `Low Cost` and click `Create app`
+1. Waiting for creating to finish, and access sample web page by `subdomain.region.elasticbeanstalk.com.`
+1. Follow [AWS Quick Start](https://docs.aws.amazon.com/quickstarts/latest/webapp/welcome.html) to try and understand more.
+
+### Upgrade Instance
+
+* In beanstalk Configuration Page, Choose Instances to modify
+* Upgrade EC2 instance to t2.micro
+  * free tier
+    > 750 hours per month of Linux, RHEL, or SLES t2.micro instance usage
+* Set [EBS (Amazon Elastic Block Storage)](https://aws.amazon.com/ebs/) for your instance
+  * free tier
+    > 30 GB of Amazon Elastic Block Storage in any combination of General Purpose (SSD) or Magnetic, plus 2 million I/Os (with EBS Magnetic) and 1 GB of snapshot storage*
+* Try to connect ec2 instance by SSH
+  * Set EC2 key pair
+    * [Amazon EC2 Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
+  * Set EC2 Key Pair in Beanstalk Configuration `security` section
+  * Check port 22 open for public in EC2 security group and Network ACL
+
+
+### Auto Scaling
+
+To add a Load Balancer, we have to enable load balancing
+
+* In beanstalk Configuration Page, Choose Capacity to modify
+* Change Type to `Load Balanced`, Follow step in docs: [Environment Types](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-types.html#using-features.managing.changetype)
+* Setting for free tier
+  * Instances max:1, min:1
+  * Scaling Trigger aims to keep at least 1 healthy host
+
+### Add Load Balancer
+
+* In beanstalk Configuration Page, Choose Load balancer to modify
+* Create a Classic Load Balancer for free tier
+  * [Configuring a Classic Load Balancer](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-clb.html)
+  * Test Access Web Page by ELB endpoint
