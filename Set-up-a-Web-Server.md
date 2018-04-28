@@ -2,13 +2,14 @@
 
 ### Create Key Pairs
 
+* Enter `Key Pairs` Page
 * Create Key Pairs
-  * [Amazon EC2 Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
 * Save pem file in local ~/.ssh/
+* [Amazon EC2 Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
 
 ### Launch EC2
 
-1. Choose EC2 Service
+1. Enter `Instances` Page
 1. Launch Instance, choose Amazon Linux AMI (HVM), SSD Volume Type
 1. Choose t2.micro
 1. Create VPC, Subnet
