@@ -1,4 +1,4 @@
-Manipulate Services by IAM user, not the root account
+Manipulate Services by IAM user, not Root account
 
 ## Register
 
