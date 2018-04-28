@@ -4,7 +4,7 @@ Manipulate Services by IAM user, not Root account
 
 1. Register a free tier account
 
-## Add Self an IAM User
+## Create an IAM User
 
 ### Create Group
 
