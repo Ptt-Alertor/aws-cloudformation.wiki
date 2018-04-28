@@ -2,9 +2,9 @@
 
 1. Register and IAM
 1. Set up a Web Server
+1. Set a Database
 1. Create SNS for notification
 1. Set Continuous Delivery (CI/CD)
-1. Set Database
 1. Monitoring
 1. Containerize
 1. Infrastructure as a Code
