@@ -14,7 +14,10 @@
     1. Check `Free Tier Only`
     1. Choose Amazon Linux AMI (HVM), SSD Volume Type
 1. Choose t2.micro
-1. Create VPC, Subnet
+1. Set Network
+  1. Choose default VPC
+  1. Create Subnet
+  1. Enable `Auto-assign Public IP`
 1. Create IAM Role
 1. Add Volumn
     * 30 GB of EBS General Purpose (SSD) for free tier
