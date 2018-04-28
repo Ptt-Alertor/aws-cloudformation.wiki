@@ -1,0 +1,43 @@
+## Set up EC2
+
+### Create Key Pairs
+
+* Create Key Pairs
+  * [Amazon EC2 Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
+* Save pem file in local ~/.ssh/
+
+### Launch EC2
+
+1. Choose EC2 Service
+1. Launch Instance, choose Amazon Linux AMI (HVM), SSD Volume Type
+1. Choose t2.micro
+1. Create VPC, Subnet
+1. Create IAM Role
+1. Add Volumn
+    * 30 GB of EBS General Purpose (SSD) for free tier
+1. Add Tag
+    * Key: Project
+    * Name: your-project-name
+1. Configure Security Group
+    * SSH for anywhere
+1. Assign Key Pairs
+    * Choose we created in the previous step
+
+### Connect by SSH
+
+* Go to Instances Page
+* Click `Connect` to show How to
+* Example
+
+  ```
+  ssh -i "my-key-pair.pem" ec2-user@ec2-35-100-200-200.us-west-2.compute.amazonaws.com
+  ``` 
+
+### Create Elastic Load Balancer
+
+### Create Auto Scaling
+
+### Additional
+
+* [Linux AMI Virtualization Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/virtualization_types.html)
+* [Best Practices for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html)
