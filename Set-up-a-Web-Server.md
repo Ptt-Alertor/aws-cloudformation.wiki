@@ -19,6 +19,8 @@
   1. Create Subnet
   1. Enable `Auto-assign Public IP`
 1. Create IAM Role
+  1. AWS Service
+  1. EC2
 1. Add Volumn
     * 30 GB of EBS General Purpose (SSD) for free tier
 1. Add Tag
