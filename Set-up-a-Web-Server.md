@@ -41,13 +41,13 @@
   ssh -i "my-key-pair.pem" ec2-user@ec2-35-100-200-200.us-west-2.compute.amazonaws.com
   ``` 
 
-### Update Package to newest
+### Install Web Server and PHP
+
+1. Update Package to newest
 
     ```
     sudo yum update -y
     ```
-
-### Install Web Server and PHP
 
 1. Uninstall default Apache HTTP Server
 
@@ -224,12 +224,19 @@
     http://<your-ec2-public-dns>.<your-ec2-region>.compute.amazonaws.com
     ```
 
-### Add User Data on Instance
+### User Data for Launch Configuration 
+
+user data help execution all the settings when EC2 launch
+
+1. add s3 bucket and upload vhost.conf in bucket
+
+1. Add s3 get object policy on EC2 IAM role
 
 1. Migrate all Action in one bash
 
     ```bash
     #!/bin/bash
+
     yum update -y
     yum remove httpd*
     yum install httpd[version]
@@ -269,19 +276,33 @@
 1. Testing
 
     ```
-    [dns-name].us-west-2.elb.amazonaws.com 
+    curl http://[dns-name].us-west-2.elb.amazonaws.com 
     ```
 
 ### Create Auto Scaling
 
+#### Create Launch Configuration
+
 1. Entry `Launch Configuration`
-1. Choose everything like Launch EC2
+1. Create launch  configuration
+1. Choose everything like EC2
 1. Add `user data` we create above
-1. 
 
 #### Create Auto Scaling Group
 
-1. 
+1. Keep Group size 1 instance
+1. Choose VPC and Select Public Subnets
+1. In `Advanced Details`
+    * check `Load Balancing`
+    * fill in Classic Load Balancer 
+1. Auto Scaling Group
+    *  Keep this group at its initial size
+1. Add Notification 
+1. Review and Create
+1. Test
+    * Terminate EC2 and it will create new instance automatically
+    * Connect into instance and check everything is OK
+    * Terminate EC2 which we create manually
 
 ### Additional
 
