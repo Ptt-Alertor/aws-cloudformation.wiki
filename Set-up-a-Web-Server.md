@@ -10,7 +10,9 @@
 ### Launch EC2
 
 1. Enter `Instances` Page
-1. Launch Instance, choose Amazon Linux AMI (HVM), SSD Volume Type
+1. Launch Instance
+    1. Check `Free Tier Only`
+    1. Choose Amazon Linux AMI (HVM), SSD Volume Type
 1. Choose t2.micro
 1. Create VPC, Subnet
 1. Create IAM Role
