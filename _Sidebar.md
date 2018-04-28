@@ -1,5 +1,13 @@
 # AWS From Scratch
 
-1. Register
-1. Create IAM Group and User
+1. Register and IAM
 1. Set up a Web Server
+1. Create SNS for notification
+1. Set Continuous Delivery (CI/CD)
+1. Set Database
+1. Monitoring
+1. Containerize
+1. Infrastructure as a Code
+1. SSL
+1. CDN
+1. Beanstalk
