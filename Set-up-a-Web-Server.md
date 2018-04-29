@@ -22,7 +22,7 @@
   1. AWS Service
   1. EC2
 1. Add Volumn
-    * 30 GB of EBS General Purpose (SSD) for free tier
+    * 22 GB of EBS General Purpose (SSD) for free tier
 1. Add Tag
     * Key: Project
     * Name: your-project-name
