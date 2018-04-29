@@ -185,30 +185,30 @@
 1. Create Project folder
 
     ```
-    sudo mkdir /var/www/example.com
+    sudo mkdir /var/www/<project>
     ```
 
 1. Move project content to project folder
 
     ```
-    mv /var/www/html/* /var/www/example.com
+    mv /var/www/html/* /var/www/<project>
     ```
 
 1. Create log folder
 
     ```
-    sudo mkdir /var/log/httpd/example.com
+    sudo mkdir /var/log/httpd/<project>
     ```
 
 1. Create `/etc/httpd/conf.d/vhost.conf`
 
     ```xml
     <VirtualHost *:80>
-        ServerName www.example.com
-        ServerAlias example.com
-        DocumentRoot /var/www/example.com
-        ErrorLog /var/log/httpd/example.com/error.log
-        CustomLog /var/log/httpd/example.com/access.log combined
+        ServerName <your-domain-name>
+        ServerAlias <project>
+        DocumentRoot /var/www/<project>
+        ErrorLog /var/log/httpd/<project>/error.log
+        CustomLog /var/log/httpd/<project>/access.log combined
     </VirtualHost>
     ```
 
@@ -238,11 +238,11 @@ user data help execution all the settings when EC2 launch
     #!/bin/bash
 
     yum update -y
-    yum remove httpd*
-    yum install httpd[version]
-    yum remove php*
-    yum install php[version]
-    yum install php[version]-gd php[version]-imap php[version]-mbstring php[version]-mysqlnd php[version]-opcache php[version]-pdo php[version]-pecl-apcu
+    yum remove httpd* -y
+    yum install httpd[version] -y
+    yum remove php* -y
+    yum install php[version] -y
+    yum install php[version]-gd php[version]-imap php[version]-mbstring php[version]-mysqlnd php[version]-opcache php[version]-pdo php[version]-pecl-apcu -y
     groupadd www
     usermod -a -G www ec2-
     chown -R root:www /var/www
