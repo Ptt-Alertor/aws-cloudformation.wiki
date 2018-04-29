@@ -15,12 +15,12 @@
     1. Choose Amazon Linux AMI (HVM), SSD Volume Type
 1. Choose t2.micro
 1. Set Network
-  1. Choose default VPC
-  1. Create Subnet
-  1. Enable `Auto-assign Public IP`
+    1. Choose default VPC
+    1. Create Subnet
+    1. Enable `Auto-assign Public IP`
 1. Create IAM Role
-  1. AWS Service
-  1. EC2
+    1. AWS Service
+    1. EC2
 1. Add Volumn
     * 22 GB of EBS General Purpose (SSD) for free tier
 1. Add Tag
@@ -37,11 +37,11 @@
 * Click `Connect` to show How to
 * Example
 
-  ```
-  ssh -i "my-key-pair.pem" ec2-user@ec2-35-100-200-200.us-west-2.compute.amazonaws.com
-  ``` 
+    ```
+    ssh -i "my-key-pair.pem" ec2-user@ec2-35-100-200-200.us-west-2.compute.amazonaws.com
+    ``` 
 
-### Install Web Server and PHP
+    ### Install Web Server and PHP
 
 1. Update Package to newest
 
@@ -62,11 +62,11 @@
     ```
 
 1. Install newest version, which find on list
-  * Apache HTTP Server
+    * Apache HTTP Server
 
-    ```console
-    sudo yum install httpd[version]
-    ```
+        ```console
+        sudo yum install httpd[version]
+        ```
 
 1. Start Web Server
 
@@ -81,11 +81,11 @@
     ```
 
 1. If connection refuse or timeout, you have to open HTTP 80 port on `Security Group`
-  1. Choose instance
-  1. Find `Security Groups` in `Description` tab
-  1. Edit `Inbound`
-  1. Add Rule: Choose Type `HTTP`, source `anywhere`
-  1. Try again
+    1. Choose instance
+    1. Find `Security Groups` in `Description` tab
+    1. Edit `Inbound`
+    1. Add Rule: Choose Type `HTTP`, source `anywhere`
+    1. Try again
 
 ### Install PHP
 
