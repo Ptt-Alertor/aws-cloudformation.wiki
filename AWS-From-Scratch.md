@@ -234,3 +234,18 @@ To add a Load Balancer, we have to enable load balancing
 * Create a Classic Load Balancer for free tier
   * [Configuring a Classic Load Balancer](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-clb.html)
   * Test Access Web Page by ELB endpoint
+
+### RDS (SQL Database)
+
+**We don't want use Beanstalk integrated database because it's not for production use**
+─ [Adding a Database to Your Elastic Beanstalk Environment](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html)
+
+* Choose RDS Service
+* Create RDS SQL database, choose one Database Engine you like
+  > * 750 Hours per month of db.t2.micro database usage (applicable DB engines)
+  > * 20 GB of General Purpose (SSD) database storage
+  > * 20 GB of storage for database backups and DB Snapshots
+* Check `Only enable options eligible for RDS Free Usage Tier`
+* Set everything 
+* Try to connect database from ec2
+* Write a simple app that could get query result from database and show on web page
